@@ -1,37 +1,47 @@
-<h1>Sistema de Gerenciamento de Biblioteca 📚</h1>
-<p>Desenvolvido por mim, este projeto é uma aplicação web em HTML, Tailwind CSS, JavaScript e PHP, que facilita a gestão de uma biblioteca. A plataforma permite visualizar livros disponíveis, verificar sua disponibilidade, e gerenciar empréstimos (quem alugou e quando). Inclui funcionalidades para adicionar, editar e remover livros, além de uma barra de busca eficiente. Com uma interface intuitiva e responsiva, o projeto visa tornar o gerenciamento da biblioteca mais prático e eficiente.</p>
+# Sistema de Biblioteca
 
-<h1>Como usar?</h1>
-<h3>1. Configuração da Conexão com o Banco de Dados</h3>
+Sistema web para controlar o acervo e os empréstimos de uma biblioteca: o que está disponível, quem está com cada livro e o que está atrasado.
 
-<p>Abra o arquivo api.php e localize as seguintes linhas:</p>
+![Tela de livros disponíveis](biblioteca/img/preview.png)
+
+## Funcionalidades
+
+- Painel com total de livros, empréstimos em aberto, leitores ativos e atrasos
+- Cadastro, edição e exclusão de livros
+- Empréstimo com nome do leitor e data de devolução, e registro da devolução
+- Busca por título, autor ou gênero
+- Situação de cada empréstimo: no prazo ou atrasado
+
+## Tecnologias
+
+- **Front-end:** HTML, Tailwind CSS e JavaScript
+- **Back-end:** PHP com PDO e consultas parametrizadas
+- **Banco de dados:** MySQL
+
+## Como rodar
+
+Você precisa de um ambiente com PHP e MySQL, como o Laragon ou o XAMPP.
+
+1. Clone o repositório dentro da pasta pública do servidor (`www` ou `htdocs`):
+   ```bash
+   git clone https://github.com/muzaranho/sistema-biblioteca.git
+   ```
+2. Crie um banco chamado `biblioteca` e importe `biblioteca/bd/biblioteca.sql`.
+3. Se o seu usuário ou senha do MySQL forem diferentes do padrão local, ajuste o início de `biblioteca/api.php`.
+4. Abra `http://localhost/sistema-biblioteca/biblioteca/`.
+
+## Estrutura
 
 ```
-$host = 'localhost';
-$db   = 'biblioteca';
-$user = 'root';
-$pass = '';
+biblioteca/
+  index.html     telas do sistema
+  script.js      interação e chamadas à API
+  api.php        regras e acesso ao banco
+  bd/            script do banco de dados
 ```
-> [!Tip]
-> <p>Primeiro campo: Substitua "localhost" pelo nome do servidor (normalmente, é localhost)</p>
-> <p>Segundo campo: Não substitua "biblioteca", pois o nome do banco de dados importado, já está correto</p>
-> <p>Terceiro campo: Substitua "root" pelo usuário do banco de dados</p>
-> <p>Quarto campo: Substitua a senha conforme necessário (se não houver senha, deixe em branco)</p>
 
-<h3>2. Configuração do Ambiente</h3>
+Projeto de estudo, sem controle de login. Não use em produção sem adicionar autenticação.
 
-<p>Mova todos os arquivos do projeto para um ambiente de desenvolvimento PHP que suporte interação com o banco de dados, como Laragon, XAMPP, ou outro servidor local de sua escolha.</p>
+## Autor
 
-<h3>3. Importando o Banco de Dados</h3>
-
-- Navegue até a pasta /db e verifique se o arquivo biblioteca.sql está presente.
-- Acesse o phpMyAdmin (ou outro gerenciador de banco de dados).
-- Vá para a aba Importar e selecione o arquivo biblioteca.sql dessa pasta.
-- Clique em "Executar" para importar as tabelas e dados no banco de dados.
-
-<h3>4. Iniciando o Aplicativo</h3>
-
-<p>Após configurar o banco de dados e o ambiente, o aplicativo estará pronto para ser utilizado.</p>
-
-![index](biblioteca/img/preview.png)
-
+**Gabriel Muzaranho**, desenvolvedor full stack. [Portfólio](https://muzaranho.github.io/) | [LinkedIn](https://www.linkedin.com/in/muzaranho/)
